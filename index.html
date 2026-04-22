@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Offline emergency water safety field guide with risk checks, boiling guidance, bleach dosing, storage checklists, and source citations."
+    />
+    <meta name="theme-color" content="#15383e" />
+    <title>Clean Water Field Guide</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to guide</a>
+
+    <header class="topbar">
+      <a class="brand" href="#main" aria-label="Clean Water Field Guide home">
+        <span aria-hidden="true">CW</span>
+        <strong>Clean Water Field Guide</strong>
+      </a>
+      <nav aria-label="Primary sections">
+        <a href="#assess">Assess</a>
+        <a href="#treatment">Treatment</a>
+        <a href="#storage">Storage</a>
+        <a href="#sources">Sources</a>
+      </nav>
+      <button class="button secondary" id="print-button" type="button">Print Sheet</button>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Offline-first emergency guide</p>
+          <h1>Make safer water decisions without pretending uncertainty is gone.</h1>
+          <p>
+            Use this field guide during outages, floods, travel disruptions, or local emergencies. It helps sort
+            microbial risk, chemical red flags, treatment options, storage, and handoff notes.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#assess">Start Assessment</a>
+            <a class="button secondary" href="#emergency-sheet">Emergency Sheet</a>
+          </div>
+        </div>
+        <aside class="limit-card">
+          <strong>Important limit</strong>
+          <p>
+            Boiling, bleach, and many filters target germs. They do not reliably remove fuels, pesticides, heavy metals,
+            salts, or many industrial chemicals. If chemical contamination is suspected, use a safer source and contact
+            local authorities.
+          </p>
+        </aside>
+      </section>
+
+      <section class="section" id="assess" aria-labelledby="assess-title">
+        <div class="section-heading">
+          <p class="eyebrow">Assessment</p>
+          <h2 id="assess-title">Describe the water and situation.</h2>
+          <p>The result is a conservative action plan. It is not a water test.</p>
+        </div>
+
+        <form class="assessment" id="assessment-form">
+          <fieldset>
+            <legend>Water source</legend>
+            <label>
+              <span>Source type</span>
+              <select name="source">
+                <option value="bottled">Sealed bottled water</option>
+                <option value="tap-advisory">Tap water under advisory or outage</option>
+                <option value="well">Private well</option>
+                <option value="surface">River, lake, pond, stream, rain barrel</option>
+                <option value="unknown">Unknown or improvised source</option>
+              </select>
+            </label>
+            <label>
+              <span>Water appearance</span>
+              <select name="clarity">
+                <option value="clear">Clear</option>
+                <option value="cloudy">Cloudy, colored, or particles visible</option>
+                <option value="floating">Floating material, oily sheen, or debris</option>
+              </select>
+            </label>
+            <label>
+              <span>Odor or nearby contamination</span>
+              <select name="odor">
+                <option value="normal">No unusual odor or chemical concern</option>
+                <option value="sewage">Sewage, floodwater, or animal waste concern</option>
+                <option value="chemical">Fuel, pesticide, solvent, industrial, salty, or unknown chemical concern</option>
+              </select>
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Use case</legend>
+            <label>
+              <span>Primary use</span>
+              <select name="use">
+                <option value="drinking">Drinking, cooking, brushing teeth, prepared drinks</option>
+                <option value="washing">Handwashing or cleaning</option>
+                <option value="pets">Pets or animals</option>
+              </select>
+            </label>
+            <label>
+              <span>People affected</span>
+              <select name="vulnerability">
+                <option value="standard">Generally healthy adults</option>
+                <option value="vulnerable">Infants, pregnant people, elders, immunocompromised people, or severe illness</option>
+              </select>
+            </label>
+            <label>
+              <span>Available method</span>
+              <select name="method">
+                <option value="boil">Can boil water</option>
+                <option value="bleach">Cannot boil, have suitable unscented household bleach</option>
+                <option value="filter">Have a filter or tablets with label instructions</option>
+                <option value="none">No reliable treatment method</option>
+              </select>
+            </label>
+          </fieldset>
+
+          <button class="button primary" type="submit">Generate Plan</button>
+        </form>
+      </section>
+
+      <section class="section result-section" id="treatment" aria-labelledby="result-title">
+        <div class="section-heading">
+          <p class="eyebrow">Action plan</p>
+          <h2 id="result-title">Treatment recommendation</h2>
+          <p id="saved-note">No assessment saved yet.</p>
+        </div>
+        <div class="result-grid">
+          <article class="result-card" id="recommendation-card">
+            <span class="status safe">Ready</span>
+            <h3>Start with the assessment.</h3>
+            <p>Answer the questions above to generate a conservative recommendation.</p>
+          </article>
+
+          <article class="calculator-card" aria-labelledby="bleach-title">
+            <h3 id="bleach-title">Bleach dose helper</h3>
+            <p>
+              For regular, fresh, unscented household chlorine bleach suitable for disinfection. Double the amount if
+              water is cloudy, colored, or very cold after settling/filtering.
+            </p>
+            <div class="calculator">
+              <label>
+                <span>Volume</span>
+                <select id="volume-select">
+                  <option value="quart">1 quart / liter</option>
+                  <option value="gallon">1 gallon</option>
+                  <option value="2gallon">2 gallons</option>
+                  <option value="4gallon">4 gallons</option>
+                  <option value="8gallon">8 gallons</option>
+                </select>
+              </label>
+              <label>
+                <span>Bleach strength</span>
+                <select id="strength-select">
+                  <option value="6">6% sodium hypochlorite</option>
+                  <option value="8.25">8.25% sodium hypochlorite</option>
+                </select>
+              </label>
+              <label class="checkbox-row">
+                <input id="cloudy-checkbox" type="checkbox" />
+                <span>Cloudy, colored, or very cold water</span>
+              </label>
+            </div>
+            <output id="dose-output">1 quart / liter: 2 drops.</output>
+          </article>
+        </div>
+      </section>
+
+      <section class="section methods" aria-labelledby="methods-title">
+        <div class="section-heading">
+          <p class="eyebrow">Field methods</p>
+          <h2 id="methods-title">Use the safest practical option.</h2>
+          <p>These cards summarize the guide logic. Follow local public-health instructions when available.</p>
+        </div>
+        <div class="method-grid">
+          <article>
+            <span>1</span>
+            <h3>Bottled or official safe water</h3>
+            <p>Use sealed bottled water or an official emergency supply when available, especially for vulnerable people.</p>
+          </article>
+          <article>
+            <span>2</span>
+            <h3>Boiling</h3>
+            <p>For microbial risk, bring water to a rolling boil. Use longer boiling at high altitude. Let it cool naturally.</p>
+          </article>
+          <article>
+            <span>3</span>
+            <h3>Settle and filter cloudy water</h3>
+            <p>Let cloudy water settle, then filter through clean cloth, paper towel, or coffee filter before disinfection.</p>
+          </article>
+          <article>
+            <span>4</span>
+            <h3>Disinfect only when appropriate</h3>
+            <p>Use label-suitable unscented bleach only when boiling is not possible and chemical contamination is not suspected.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="storage" aria-labelledby="storage-title">
+        <div class="section-heading">
+          <p class="eyebrow">Safe storage</p>
+          <h2 id="storage-title">Protect treated water from recontamination.</h2>
+          <p>Safe water can become unsafe again during transport and storage.</p>
+        </div>
+        <div class="storage-grid">
+          <label><input type="checkbox" /> Use a clean durable container with a tight cover.</label>
+          <label><input type="checkbox" /> Avoid containers that held toxic chemicals, fuel, or pesticides.</label>
+          <label><input type="checkbox" /> Prefer a narrow opening, spout, or tap so hands do not enter the water.</label>
+          <label><input type="checkbox" /> Label the container as drinking water and write the treatment date.</label>
+          <label><input type="checkbox" /> Store away from sunlight, heat, gasoline, pesticides, and chemicals.</label>
+          <label><input type="checkbox" /> Re-check taste, odor, clarity, source, and local advisories before use.</label>
+        </div>
+      </section>
+
+      <section class="section emergency-sheet" id="emergency-sheet" aria-labelledby="sheet-title">
+        <div class="section-heading">
+          <p class="eyebrow">Print handoff</p>
+          <h2 id="sheet-title">One-page emergency water sheet</h2>
+          <p>Print or save this page for a household, school, shelter, or volunteer team.</p>
+        </div>
+        <div class="sheet-grid">
+          <article>
+            <h3>Do not use</h3>
+            <p>Water with fuel, solvent, pesticide, industrial, salty, oily, or unknown chemical contamination signs.</p>
+          </article>
+          <article>
+            <h3>For germs</h3>
+            <p>Boil when possible. If cloudy, settle and filter first. Store cooled water in clean covered containers.</p>
+          </article>
+          <article>
+            <h3>If boiling is not possible</h3>
+            <p>Use only suitable unscented household bleach or treatment products according to reliable instructions.</p>
+          </article>
+          <article>
+            <h3>Private wells</h3>
+            <p>If flooded or damaged, contact local health authorities for disinfection and testing guidance.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section sources" id="sources" aria-labelledby="sources-title">
+        <div class="section-heading">
+          <p class="eyebrow">Sources</p>
+          <h2 id="sources-title">Reviewed public guidance used for this MVP.</h2>
+          <p>Source dates should be rechecked before public deployment or translated versions.</p>
+        </div>
+        <div class="source-list">
+          <a href="https://www.cdc.gov/water-emergency/communication-resources/fact-sheet-making-water-safe-during-an-emergency.html">CDC: Make Water Safe During an Emergency</a>
+          <a href="https://www.cdc.gov/global-water-sanitation-hygiene/about/about-safe-water-storage.html">CDC: Safe Water Storage</a>
+          <a href="https://www.epa.gov/ground-water-and-drinking-water/emergency-disinfection-drinking-water">EPA: Emergency Disinfection of Drinking Water</a>
+          <a href="https://www.who.int/docs/default-source/wash-documents/wash-in-emergencies/household-water-treatment-and-safe-storage-after-emergencies.pdf">WHO: Household Water Treatment and Safe Storage after Emergencies</a>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

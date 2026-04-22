@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Clean Water Field Guide icon</title>
+  <rect width="128" height="128" rx="18" fill="#15383e"/>
+  <path d="M64 18c18 24 32 42 32 63 0 19-14 32-32 32S32 100 32 81c0-21 14-39 32-63Z" fill="#7fc3d1"/>
+  <path d="M44 83c8 7 32 7 40 0" fill="none" stroke="#f3f7f4" stroke-width="8" stroke-linecap="round"/>
+  <path d="M50 62h28" stroke="#15383e" stroke-width="8" stroke-linecap="round"/>
+</svg>

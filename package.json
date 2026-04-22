@@ -1,0 +1,10 @@
+{
+  "name": "clean-water-field-guide",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Offline-first emergency water safety field guide with conservative treatment guidance and citations.",
+  "scripts": {
+    "start": "python3 -m http.server 4175",
+    "check": "node scripts/check.mjs"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Clean Water Field Guide",
+  "short_name": "Water Guide",
+  "description": "Offline emergency water safety field guide with conservative treatment guidance and citations.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f3f7f4",
+  "theme_color": "#15383e",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
